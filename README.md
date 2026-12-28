@@ -4,13 +4,18 @@ Quantitative trading research, strategy implementation and execution engineering
 
 ## Current work
 
-### IBKR strategies and execution
+### IBKR Systematic Trading (Paper + small live)
 
-The recent work is the strategy pipeline: how signals are generated, tested, admitted by cost and risk checks, and passed to execution. The monitoring dashboard is a supporting component.
+**Python · ib_async / IBKR API · SQLite · options & equities**
 
-The private IBKR working repository records October 2026 changes to execution evidence, recovery checks and isolation of monitoring/audit work from the execution path. Those are code changes, not a claim of measured speedups or profitable results.
+A self-built pipeline that takes a strategy from research to execution: closed-bar signals (breakout rules), live bid/ask checks, cost and account-risk admission, then orders with mandatory take-profit / stop-loss. Equity live and Paper runners share one run loop and identical rules for side-by-side comparison.
 
-**Core strategy source is not yet public.** It is being separated from account configuration, tuned private parameters and operating records for an accurate public presentation. The reusable Workbench export is supporting infrastructure, not a substitute for that strategy code.
+Recent work (Nov–Dec 2026):
+- Options: wait for model Greeks and solve IV from mid before breakeven-based contract ranking; per-tick quote logging for traded contracts.
+- Reliability: Gateway guard with auto-recovery and memory checks, watcher resume after outages, broker-fill reconciliation, pre-close flatten with stepped limits, 15-minute health/alert mail.
+- Research: option-chain and SPY/QQQ snapshot recorder, read-only gap-down forward shadow recorder (no orders), overnight-vs-intraday and overnight-momentum studies, short-vol feasibility from recorded data.
+
+Iterated from daily post-close reviews. Core strategy code and parameters are private; no performance claims are made here.
 
 ### [Agent Control Center — Native Multi-Agent Workspace](https://github.com/LQ-09/multi-agent-control-center)
 
@@ -18,28 +23,15 @@ The private IBKR working repository records October 2026 changes to execution ev
 
 An open-source native desktop app for coordinating Codex CLI, Claude Code and compatible text-model APIs through planning, execution and review. Start on one computer and add SSH execution environments when needed, with task timelines, structured handoffs and explicit acceptance of results.
 
-The current preview includes an Apple Silicon macOS app, signed in-app updates, Chinese/English interfaces and adjustable text sizes. Account usage panels display CLI-reported subscription limits when available, and task-level model/effort controls support configurable agent defaults. Agent execution is currently read-only; broader orchestration and cross-host recovery remain active engineering work.
+The current preview includes an Apple Silicon macOS app, signed in-app updates, Chinese/English interfaces and adjustable text sizes. Account usage panels display CLI-reported subscription limits when available, and task-level model/effort controls support configurable agent defaults. Later releases added automatic Windows routing with safe local fallback, explicit step retry and task recovery (latest: v0.14.0, Nov 2026).
 
 [Source and setup guide](https://github.com/LQ-09/multi-agent-control-center#readme) · [Download releases](https://github.com/LQ-09/multi-agent-control-center/releases)
 
 ## Earlier projects
 
-### [Polymarket — Order-Book & Execution Research](https://github.com/LQ-09/PolyMarket)
-
-**Python · REST/WebSocket · market microstructure · simulation**
-
-Collect complementary binary-market books and test paired-contract opportunities after a simplified cost allowance. January 2026 iterations fixed token discovery and expanded history collection.
-
-[Research design and dated maintenance](https://github.com/LQ-09/PolyMarket#maintenance-record) · [Synthetic example](https://github.com/LQ-09/PolyMarket/blob/main/examples/synthetic_snapshots.json) · [Accounting checks](https://github.com/LQ-09/PolyMarket/blob/main/tests/test_synthetic_accounting.py)
-
-Immediate two-leg fills are a modeling assumption. The live engine sends no orders; no verified profitability claim is made.
-
-### [Crypto — Factor & Position-Sizing Research](https://github.com/LQ-09/Crypto)
-
-**Python · pandas/NumPy · rolling factors · cost-aware backtesting**
-
-A July 2025 iteration studying standardized factors, quantile-based long/short sizing, and transaction costs. Timing alignment, fee consistency and out-of-sample robustness remain explicit validation tasks.
+- [Polymarket](https://github.com/LQ-09/PolyMarket): order-book collection and paired binary-contract opportunity research (Python, REST/WebSocket); simulation only, no orders.
+- [Crypto](https://github.com/LQ-09/Crypto): standardized factors with quantile long/short sizing and cost-aware backtests (pandas/NumPy).
 
 ---
 
-Maintained by [Ling Qi](https://github.com/LQ-09). Projects are ordered by actual research/engineering activity, not returns or today's documentation edits.
+Maintained by [Ling Qi](https://github.com/LQ-09).
